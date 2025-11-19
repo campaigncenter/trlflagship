@@ -1,0 +1,22 @@
+@import './fonts.css';
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: Poppins, sans-serif;
+    --font-serif: Unna, serif;
+    --color-trl: #2CFF00;
+}
+
+@layer utilities {
+    .bg-landing {
+        background-image: url('../images/bg-landing.webp');
+    }
+}
