@@ -19,8 +19,17 @@ class CreateJoin extends Component
     public bool $wants_newsletter = false;
     private Join $join;
 
+    // honeypot
+    public string $phone = '';
+
     public function save()
     {
+        if (! empty($this->phone)) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'isActive' => 'Looks like you are a bot.',
+            ]);
+        }
+
         if (! Setting::first()?->is_active) {
             throw \Illuminate\Validation\ValidationException::withMessages([
                 'isActive' => 'New joins are currently disabled.',

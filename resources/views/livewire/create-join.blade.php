@@ -5,6 +5,18 @@
         <flux:error name="email" />
     </flux:field>
 
+    <div class="sr-only" aria-hidden="true">
+        <label for="phone">Leave this field empty</label>
+        <input
+                type="tel"
+                id="phone"
+                name="phone"
+                wire:model.defer="phone"
+                autocomplete="off"
+                tabindex="-1"
+        />
+    </div>
+
     <flux:field>
         <flux:label class="text-xl text-black">Which categories interest you?</flux:label>
         <flux:checkbox.group wire:model="interests" variant="pills">
