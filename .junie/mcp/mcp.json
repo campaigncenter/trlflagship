@@ -3,7 +3,7 @@
         "laravel-boost": {
             "command": "/Users/luka/Library/Application Support/Herd/bin/php83",
             "args": [
-                "/Users/luka/Sites/sell/artisan",
+                "/Users/luka/Sites/trlleadgen/artisan",
                 "boost:mcp"
             ]
         },
@@ -13,7 +13,7 @@
                 "/Applications/Herd.app/Contents/Resources/herd-mcp.phar"
             ],
             "env": {
-                "SITE_PATH": "/Users/luka/Sites/sell"
+                "SITE_PATH": "/Users/luka/Sites/trlleadgen"
             }
         }
     }
