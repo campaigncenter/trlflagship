@@ -90,37 +90,35 @@ class CreateJoin extends Component
             $giftCard = $this->getRandomGiftCard($prefix);
 
             if ($this->join->gift === GiftEnum::Online) {
-                // check therealluxury.com database for uniqueness
-                $foundUniqueCode = !DB::connection('cscart')
-                    ->table('cscart_gift_certificates')
-                    ->where('gift_cert_code', $giftCard)
-                    ->exists();
+                $foundUniqueCode = !DB::connection('cscart')->table('cscart_gift_certificates')->where('gift_cert_code', $giftCard)->exists();
 
                 if ($foundUniqueCode) {
+                    $insertData = [
+                        "company_id" => 0,
+                        "gift_cert_code" => $giftCard,
+                        "sender" => "TheRealLuxury",
+                        "recipient" => $this->join->email,
+                        "send_via" => "E",
+                        "amount" => 50,
+                        "email" => $this->join->email,
+                        "address" => "",
+                        "address_2" => "",
+                        "city" => "",
+                        "state" => "",
+                        "country" => "",
+                        "zipcode" => "",
+                        "status" => "A",
+                        "timestamp" => now()->timestamp,
+                        "phone" => "",
+                        "order_ids" => "",
+                        "template" => "default.tpl",
+                        "message" => "",
+                        "products" => "",
+                    ];
+
                     DB::connection('cscart')
                         ->table('cscart_gift_certificates')
-                        ->insert([
-                            'company_id' => 0,
-                            'gift_cert_code' => $giftCard,
-                            'sender' => "TheRealLuxury",
-                            'recipient' => $this->join->email,
-                            'send_via' => 'E',
-                            'amount' => 50.00,
-                            'email' => $this->join->email,
-                            'address' => '',
-                            'address_2' => '',
-                            'city' => '',
-                            'state' => '',
-                            'country' => '',
-                            'zipcode' => '',
-                            'status' => 'A',
-                            'timestamp' => now()->timestamp,
-                            'phone' => '',
-                            'order_id' => '',
-                            'template' => 'default.tpl',
-                            'message' => null,
-                            'products' => null,
-                        ]);
+                        ->insert($insertData);
                 }
             } else {
                 // check local database for unique gift card
