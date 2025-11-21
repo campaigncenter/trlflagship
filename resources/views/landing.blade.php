@@ -4,7 +4,7 @@
 >
     <x-animation />
     <x-content>
-        <h2 class="text-2xl font-bold text-center text-balance">
+        <h2 class="text-xl sm:text-2xl font-bold text-center text-balance">
             JOIN US & GET 50 € GIFT CARD
         </h2>
         <div class="flex flex-col justify-center">
