@@ -31,7 +31,7 @@
 
     <flux:field>
         <flux:label class="text-xl text-black">Claim 50 € gift card for</flux:label>
-        <div class="grid place-items-center">
+        <div class="grid place-items-center [&_ui-radio-group]:justify-center">
             <flux:radio.group wire:model="gift" variant="pills">
                 @foreach (App\Enums\GiftEnum::cases() as $gift)
                     <flux:radio label="{{ $gift->getLabel() }}" value="{{ $gift->value }}" />
