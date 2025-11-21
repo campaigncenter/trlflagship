@@ -38,5 +38,6 @@
     <flux:toast class="pb-12 pr-12" />
     @endpersist
     @fluxScripts
+    @vite('resources/js/app.js')
 </body>
 </html>
