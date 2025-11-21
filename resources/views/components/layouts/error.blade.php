@@ -14,7 +14,7 @@
     @vite('resources/css/app.css')
 </head>
 <body class="font-sans antialiased bg-white text-neutral-800">
-<div class="p-6 pt-10 sm:p-8 sm:pt-10 md:p-12 grid place-items-center min-h-screen">
+<div class="p-6 pt-10 sm:p-8 sm:pt-10 md:p-12 grid place-items-center min-h-dvh">
     <div class="flex flex-col items-center justify-center gap-8">
         <h1 class="font-bold text-6xl">
             {{ $code }}
