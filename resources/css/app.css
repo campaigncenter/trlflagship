@@ -12,11 +12,5 @@
 @theme {
     --font-sans: Poppins, sans-serif;
     --font-serif: Unna, serif;
-    --color-trl: #2CFF00;
-}
-
-@layer utilities {
-    .bg-landing {
-        background-image: url('../images/bg-landing.webp');
-    }
+    --color-trl: #A58f58;
 }

@@ -2,6 +2,7 @@
         title="TheRealLuxury | Welcome"
         description="Join us & get 50 € gift card"
 >
+    <x-animation />
     <x-content>
         <h2 class="text-2xl font-bold text-center text-balance">
             JOIN US & GET 50 € GIFT CARD
