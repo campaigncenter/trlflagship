@@ -1,6 +1,6 @@
 <x-layouts.app
         title="TheRealLuxury | Welcome"
-        description="JOIN US & GET 50 € GIFT CARD"
+        description="Join us & get 50 € gift card"
 >
     <x-content>
         <h2 class="text-2xl font-bold text-center text-balance">

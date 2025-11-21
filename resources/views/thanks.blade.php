@@ -1,6 +1,6 @@
 <x-layouts.app
         title="TheRealLuxury | Welcome"
-        description="JOIN US & GET 50 € GIFT CARD"
+        description="Thank you for Joining TheRealLuxury"
 >
     <x-content>
         <svg class="hidden">
