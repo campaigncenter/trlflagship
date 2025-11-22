@@ -4,12 +4,18 @@ namespace App\Filament\Resources\Joins\Tables;
 
 use App\Enums\GiftEnum;
 use App\Filament\Exports\JoinExporter;
+use App\Models\Join;
+use App\Models\User;
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ExportBulkAction;
 use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -75,7 +81,34 @@ class JoinsTable
                     ->boolean(),
                 TernaryFilter::make('wants_newsletter'),
             ])
-            ->recordActions([])
+            ->recordActions([
+                Action::make('Mark Gift Card as used')
+                    ->label('Mark Gift Card as used')
+                    ->requiresConfirmation()
+                    ->icon(Heroicon::OutlinedArchiveBoxXMark)
+                    ->visible(fn (Join $record) => $record->gift !== GiftEnum::Online && !$record->has_used_gift_card)
+                    ->action(function (Join $record) {
+                        $record->has_used_gift_card = true;
+                        $record->save();
+                        Notification::make()
+                            ->title('Gift Card marked as used')
+                            ->success()
+                            ->send();
+                    }),
+                Action::make('Mark Gift Card as unused')
+                    ->label('Mark Gift Card as unused')
+                    ->requiresConfirmation()
+                    ->icon(Heroicon::OutlinedArchiveBoxXMark)
+                    ->visible(fn (Join $record) => $record->gift !== GiftEnum::Online && $record->has_used_gift_card)
+                    ->action(function (Join $record) {
+                        $record->has_used_gift_card = false;
+                        $record->save();
+                        Notification::make()
+                            ->title('Gift Card marked as used')
+                            ->success()
+                            ->send();
+                    }),
+            ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
