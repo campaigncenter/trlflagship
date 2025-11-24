@@ -1,7 +1,7 @@
 <form wire:submit="save" class="flex flex-col justify-center text-center gap-8">
     <flux:field>
         <flux:label class="sr-only">Your Email</flux:label>
-        <flux:input wire:model="email" type="email" autocomplete="email" inputmode="email" class:input="text-center border-t-transparent border-r-transparent border-l-transparent rounded-none border-b-black! placeholder:text-black! placeholder:text-xl" placeholder="Your Email" required/>
+        <flux:input wire:model="email" type="email" autocomplete="email" inputmode="email" class:input="text-center border-t-transparent border-r-transparent border-l-transparent rounded-none border-b-black! placeholder:text-black! placeholder:text-sm!" placeholder="Your Email" required/>
         <flux:error name="email" />
     </flux:field>
 
@@ -18,7 +18,7 @@
     </div>
 
     <flux:field>
-        <flux:label class="text-xl text-black">Which categories interest you?</flux:label>
+        <flux:label class="text-base text-black">Which categories interest you?</flux:label>
         <flux:checkbox.group wire:model="interests" variant="pills">
             <div class="flex gap-4 *:gap-x-2 justify-center text-center w-full">
                 @foreach (App\Enums\InterestEnum::cases() as $interest)
@@ -30,9 +30,9 @@
     </flux:field>
 
     <flux:field>
-        <flux:label class="text-xl text-black">Claim 50 € gift card for</flux:label>
+        <flux:label class="text-base text-black">Choose where to use your 50 € gift card:</flux:label>
         <div class="grid place-items-center [&_ui-radio-group]:justify-center">
-            <flux:radio.group wire:model="gift" variant="pills">
+            <flux:radio.group wire:model="gift">
                 @foreach (App\Enums\GiftEnum::cases() as $gift)
                     <flux:radio label="{{ $gift->getLabel() }}" value="{{ $gift->value }}" />
                 @endforeach
@@ -41,16 +41,16 @@
         <flux:error name="gift" />
     </flux:field>
 
-    <div class="grid place-items-center">
+    <div class="grid place-items-center text-left text-sm">
         <flux:field variant="inline">
             <flux:checkbox wire:model="wants_newsletter" />
-            <flux:label>I'd like to receive TheRealLuxury newsletter</flux:label>
+            <flux:label class="text-sm">I'd like to receive TheRealLuxury newsletter</flux:label>
             <flux:error name="wants_newsletter" />
         </flux:field>
     </div>
 
     <div class="grid place-items-center">
-        <flux:button type="submit" class="bg-black! text-white! border-none! rounded-none px-16!">Join us for free</flux:button>
+        <flux:button type="submit" class="bg-black! text-white! border-none! rounded-none px-14! text-sm!">Become a member</flux:button>
         <flux:error name="isActive" />
     </div>
 </form>

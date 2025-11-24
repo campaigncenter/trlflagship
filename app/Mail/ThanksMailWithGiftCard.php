@@ -27,7 +27,7 @@ class ThanksMailWithGiftCard extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Thank You for Joining TheRealLuxury',
+            subject: 'Your Welcome Gift from TheRealLuxury',
         );
     }
 
