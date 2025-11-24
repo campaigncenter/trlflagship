@@ -37,7 +37,7 @@
             Thank you for joining us
         </h2>
         <p class="text-center text-sm text-balance">
-            Your gift card has been sent to your email. If it doesn’t appear within a few minutes, please check your spam folder.
+            Your gift card has been sent to your email. If it doesn't appear within a few minutes, please check your spam folder.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 lg:gap-10 place-items-center text-sm">
             <flux:card class="grid grid-rows-[auto_1fr_auto] gap-6 max-w-md">
