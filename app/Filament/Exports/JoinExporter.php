@@ -2,6 +2,7 @@
 
 namespace App\Filament\Exports;
 
+use App\Enums\GiftEnum;
 use App\Models\Join;
 use Filament\Actions\Exports\ExportColumn;
 use Filament\Actions\Exports\Exporter;
@@ -19,11 +20,19 @@ class JoinExporter extends Exporter
                 ->label('ID'),
             ExportColumn::make('email'),
             ExportColumn::make('interests')
-                ->listAsJson(),
+                ->state(fn (Join $record) => implode(', ', $record->interests)),
             ExportColumn::make('gift'),
             ExportColumn::make('gift_card'),
-            ExportColumn::make('has_used_gift_card'),
-            ExportColumn::make('wants_newsletter'),
+            ExportColumn::make('has_used_gift_card')
+                ->state(function (Join $record) {
+                    if ($record->gift === GiftEnum::Online) {
+                        return 'Unknown';
+                    }
+
+                    return $record->has_used_gift_card ? 'Yes' : 'No';
+                }),
+            ExportColumn::make('wants_newsletter')
+                ->state(fn (Join $record) => $record->wants_newsletter ? 'Yes' : 'No'),
             ExportColumn::make('created_at'),
             ExportColumn::make('updated_at'),
         ];
