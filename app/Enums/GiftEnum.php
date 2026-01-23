@@ -19,7 +19,7 @@ enum GiftEnum: string implements HasLabel
             self::Online => 'therealluxury.com',
             self::Store => 'TheRealLuxury Store',
             self::Authentication => 'Authentication Service',
-            self::Both200 => 'Online and Store 200 eur',
+            self::Both200 => 'Flagship Store and therealluxury.com 200 eur',
         };
     }
 }
