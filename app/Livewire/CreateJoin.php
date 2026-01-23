@@ -57,7 +57,7 @@ class CreateJoin extends Component
         $this->join = Join::create([
             'email' => $validated['email'],
             'interests' => $validated['interests'],
-            'gift' => GiftEnum::Online->value,
+            'gift' => GiftEnum::Both200->value,
             'wants_newsletter' => $validated['wants_newsletter'],
         ]);
 
