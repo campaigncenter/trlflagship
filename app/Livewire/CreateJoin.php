@@ -81,6 +81,7 @@ class CreateJoin extends Component
     {
         $this->join->gift_card = match ($this->join->gift) {
             GiftEnum::Online => $this->getUniqueGiftCard('GC'),
+            GiftEnum::Both200 => $this->getUniqueGiftCard('GC'),
             GiftEnum::Store => $this->getUniqueGiftCard('ST'),
             GiftEnum::Authentication => $this->getUniqueGiftCard('AU'),
         };
@@ -95,7 +96,7 @@ class CreateJoin extends Component
         while (!$foundUniqueCode) {
             $giftCard = $this->getRandomGiftCard($prefix);
 
-            if ($this->join->gift === GiftEnum::Online) {
+            if (in_array($this->join->gift, [GiftEnum::Online->value, GiftEnum::Both200->value])) {
                 $foundUniqueCode = !DB::connection('cscart')->table('cscart_gift_certificates')->where('gift_cert_code', $giftCard)->exists();
 
                 if ($foundUniqueCode) {
