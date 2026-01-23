@@ -106,7 +106,7 @@ class CreateJoin extends Component
                         "sender" => "TheRealLuxury",
                         "recipient" => $this->join->email,
                         "send_via" => "E",
-                        "amount" => 50,
+                        "amount" => 200,
                         "email" => $this->join->email,
                         "address" => "",
                         "address_2" => "",
