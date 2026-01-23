@@ -9,6 +9,7 @@ use App\Models\Join;
 use App\Models\Setting;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 
 class CreateJoin extends Component
@@ -37,7 +38,12 @@ class CreateJoin extends Component
         }
 
         $validated = $this->validate([
-            'email' => 'required|email:rfc,dns|max:255|unique:joins,email',
+            'email' => [
+                'required',
+                'email:rfc,dns',
+                'max:255',
+                Rule::unique('joins', 'email')->where('gift', GiftEnum::Both200->value),
+            ],
             'interests' => 'required|array|min:1|in:'.implode(',', array_column(InterestEnum::cases(), 'value')),
             //'gift' => 'required|string|in:'.implode(',', array_column(GiftEnum::cases(), 'value')),
             'wants_newsletter' => 'nullable|boolean',

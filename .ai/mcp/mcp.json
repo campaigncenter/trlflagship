@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "/Users/luka/Library/Application Support/Herd/bin/php83",
+      "args": [
+        "/Users/luka/Sites/trlleadgen/artisan",
+        "boost:mcp"
+      ]
+    },
+    "herd": {
+      "command": "/Users/luka/Library/Application Support/Herd/bin/php83",
+      "args": [
+        "/Applications/Herd.app/Contents/Resources/herd-mcp.phar"
+      ],
+      "env": {
+        "SITE_PATH": "/Users/luka/Sites/trlleadgen"
+      }
+    }
+  }
+}

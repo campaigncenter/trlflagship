@@ -10,6 +10,8 @@ enum GiftEnum: string implements HasLabel
     case Online = 'Online';
     case Store = 'Store';
     case Authentication = 'Authentication';
+    case Both200 = 'Both200';
+
 
     public function getLabel(): string|Htmlable|null
     {
@@ -17,6 +19,7 @@ enum GiftEnum: string implements HasLabel
             self::Online => 'therealluxury.com',
             self::Store => 'TheRealLuxury Store',
             self::Authentication => 'Authentication Service',
+            self::Both200 => 'Online and Store 200 eur',
         };
     }
 }
