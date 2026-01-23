@@ -29,18 +29,6 @@
         <flux:error name="interests" />
     </flux:field>
 
-    <flux:field>
-        <flux:label class="text-lg text-black">Choose where to use your 50 € gift card:</flux:label>
-        <div class="grid place-items-center [&_ui-radio-group]:justify-center">
-            <flux:radio.group wire:model="gift">
-                @foreach (App\Enums\GiftEnum::cases() as $gift)
-                    <flux:radio label="{{ $gift->getLabel() }}" value="{{ $gift->value }}" />
-                @endforeach
-            </flux:radio.group>
-        </div>
-        <flux:error name="gift" />
-    </flux:field>
-
     <div class="grid place-items-center text-left text-sm">
         <flux:field variant="inline">
             <flux:checkbox wire:model="wants_newsletter" />

@@ -15,7 +15,7 @@ class CreateJoin extends Component
 {
     public string $email = '';
     public array $interests = [];
-    public string $gift = '';
+    //public string $gift = GiftEnum::Online->value;
     public bool $wants_newsletter = false;
     private Join $join;
 
@@ -39,19 +39,19 @@ class CreateJoin extends Component
         $validated = $this->validate([
             'email' => 'required|email:rfc,dns|max:255|unique:joins,email',
             'interests' => 'required|array|min:1|in:'.implode(',', array_column(InterestEnum::cases(), 'value')),
-            'gift' => 'required|string|in:'.implode(',', array_column(GiftEnum::cases(), 'value')),
+            //'gift' => 'required|string|in:'.implode(',', array_column(GiftEnum::cases(), 'value')),
             'wants_newsletter' => 'nullable|boolean',
         ], [
             'email.required' => 'Please enter your email address.',
             'email.unique' => 'This email address was already used.',
             'interests.required' => 'Please select at least one interest.',
-            'gift.required' => 'Please select a gift option.',
+            //'gift.required' => 'Please select a gift option.',
         ]);
 
         $this->join = Join::create([
             'email' => $validated['email'],
             'interests' => $validated['interests'],
-            'gift' => $validated['gift'],
+            'gift' => GiftEnum::Online->value,
             'wants_newsletter' => $validated['wants_newsletter'],
         ]);
 

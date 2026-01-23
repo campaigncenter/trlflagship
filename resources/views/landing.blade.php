@@ -5,7 +5,7 @@
     <x-animation />
     <x-content>
         <h2 class="text-lg font-bold text-center text-balance">
-            JOIN US & RECEIVE A 50 € GIFT CARD
+            JOIN US & RECEIVE A 200 € GIFT CARD
         </h2>
         <div class="flex flex-col justify-center">
             <livewire:create-join />
