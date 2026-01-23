@@ -59,8 +59,8 @@ class JoinsTable
                     })
                     ->color(function ($record) {
                         return match ($record->gift) {
-                            GiftEnum::Online => 'info',
                             GiftEnum::Store, GiftEnum::Authentication => $record->has_used_gift_card ? 'success' : 'danger',
+                            default => 'info',
                         };
                     })
                     ->toggleable(),
