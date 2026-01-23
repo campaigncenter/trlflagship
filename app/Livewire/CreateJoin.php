@@ -96,7 +96,7 @@ class CreateJoin extends Component
         while (!$foundUniqueCode) {
             $giftCard = $this->getRandomGiftCard($prefix);
 
-            if (in_array($this->join->gift, [GiftEnum::Online->value, GiftEnum::Both200->value])) {
+            //if (in_array($this->join->gift, [GiftEnum::Online->value, GiftEnum::Both200->value])) {
                 $foundUniqueCode = !DB::connection('cscart')->table('cscart_gift_certificates')->where('gift_cert_code', $giftCard)->exists();
 
                 if ($foundUniqueCode) {
@@ -127,10 +127,10 @@ class CreateJoin extends Component
                         ->table('cscart_gift_certificates')
                         ->insert($insertData);
                 }
-            } else {
-                // check local database for unique gift card
-                $foundUniqueCode = !Join::where('gift_card', $giftCard)->exists();
-            }
+//            } else {
+//                // check local database for unique gift card
+//                // $foundUniqueCode = !Join::where('gift_card', $giftCard)->exists();
+//            }
         }
 
         return $giftCard;
