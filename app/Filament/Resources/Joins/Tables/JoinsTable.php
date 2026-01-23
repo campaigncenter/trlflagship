@@ -53,8 +53,8 @@ class JoinsTable
                     ->sortable()
                     ->icon(function ($record) {
                         return match ($record->gift) {
-                          GiftEnum::Online => 'heroicon-o-question-mark-circle',
                           GiftEnum::Store, GiftEnum::Authentication => $record->has_used_gift_card ? 'heroicon-o-check-circle' : 'heroicon-o-x-circle',
+                          default => 'heroicon-o-question-mark-circle',
                         };
                     })
                     ->color(function ($record) {
