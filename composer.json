@@ -18,7 +18,8 @@
         "spatie/image": "^3.8",
         "spatie/image-optimizer": "^1.8",
         "spatie/laravel-ray": "^1.41",
-        "zanysoft/laravel-zip": "^3.0"
+        "zanysoft/laravel-zip": "^3.0",
+      "ext-pdo": "*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
