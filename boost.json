@@ -1,14 +1,23 @@
 {
     "agents": [
         "claude_code",
-        "codex",
-        "phpstorm"
+        "codex"
     ],
-    "editors": [
-        "claude_code",
-        "codex",
-        "phpstorm"
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "nightwatch": false,
+    "packages": [
+        "filament/filament"
     ],
-    "guidelines": [],
-    "herd_mcp": true
+    "sail": false,
+    "skills": [
+        "infer-conventions",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "fluxui-development",
+        "livewire-development",
+        "tailwindcss-development",
+        "filament-development"
+    ]
 }
