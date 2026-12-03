@@ -7,32 +7,43 @@ use App\Enums\InterestEnum;
 use App\Mail\ThanksMailWithGiftCard;
 use App\Models\Join;
 use App\Models\Setting;
-use Illuminate\Support\Facades\DB;
+use App\Services\ShopifyGiftCardService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Livewire\Component;
+use Livewire\Features\SupportRedirects\Redirector;
 
 class CreateJoin extends Component
 {
+    /**
+     * Value in EUR of the Shopify gift card issued for online gifts.
+     */
+    private const int GIFT_CARD_AMOUNT = 200;
+
     public string $email = '';
+
     public array $interests = [];
-    //public string $gift = GiftEnum::Online->value;
+
     public bool $wants_newsletter = false;
+
     private Join $join;
 
     // honeypot
     public string $phone = '';
 
-    public function save()
+    public function save(): RedirectResponse|Redirector
     {
         if (! empty($this->phone)) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+            throw ValidationException::withMessages([
                 'isActive' => 'Looks like you are a bot.',
             ]);
         }
 
         if (! Setting::first()?->is_active) {
-            throw \Illuminate\Validation\ValidationException::withMessages([
+            throw ValidationException::withMessages([
                 'isActive' => 'New joins are currently disabled.',
             ]);
         }
@@ -45,13 +56,11 @@ class CreateJoin extends Component
                 Rule::unique('joins', 'email')->where('gift', GiftEnum::Both200->value),
             ],
             'interests' => 'required|array|min:1|in:'.implode(',', array_column(InterestEnum::cases(), 'value')),
-            //'gift' => 'required|string|in:'.implode(',', array_column(GiftEnum::cases(), 'value')),
             'wants_newsletter' => 'nullable|boolean',
         ], [
             'email.required' => 'Please enter your email address.',
             'email.unique' => 'This email address was already used.',
             'interests.required' => 'Please select at least one interest.',
-            //'gift.required' => 'Please select a gift option.',
         ]);
 
         $this->join = Join::create([
@@ -69,6 +78,8 @@ class CreateJoin extends Component
                     new ThanksMailWithGiftCard($this->join, $this->join->gift->getLabel())
                 );
         } catch (\Exception $e) {
+            Log::error($e->getMessage());
+
             $this->join->delete();
 
             return redirect()->back()->withErrors(['email' => 'Failed to send Thank You email.']);
@@ -80,77 +91,37 @@ class CreateJoin extends Component
     private function saveGiftCard(): void
     {
         $this->join->gift_card = match ($this->join->gift) {
-            GiftEnum::Online => $this->getUniqueGiftCard('GC'),
-            GiftEnum::Both200 => $this->getUniqueGiftCard('GC'),
-            GiftEnum::Store => $this->getUniqueGiftCard('ST'),
-            GiftEnum::Authentication => $this->getUniqueGiftCard('AU'),
+            GiftEnum::Online, GiftEnum::Both200 => $this->createShopifyGiftCard(),
+            GiftEnum::Store => $this->getUniqueLocalGiftCard('ST'),
+            GiftEnum::Authentication => $this->getUniqueLocalGiftCard('AU'),
         };
 
         $this->join->save();
     }
 
-    private function getUniqueGiftCard(string $prefix): string
+    private function createShopifyGiftCard(): string
     {
-        $foundUniqueCode = false;
+        return app(ShopifyGiftCardService::class)->createGiftCard(
+            self::GIFT_CARD_AMOUNT,
+            "Flagship {$this->join->gift->value} - {$this->join->email}",
+        );
+    }
 
-        while (!$foundUniqueCode) {
+    /**
+     * Generate a code that is only tracked in this app, unique among existing joins.
+     */
+    private function getUniqueLocalGiftCard(string $prefix): string
+    {
+        do {
             $giftCard = $this->getRandomGiftCard($prefix);
-
-            //if (in_array($this->join->gift, [GiftEnum::Online->value, GiftEnum::Both200->value])) {
-                $foundUniqueCode = !DB::connection('cscart')->table('cscart_gift_certificates')->where('gift_cert_code', $giftCard)->exists();
-
-                if ($foundUniqueCode) {
-                    $insertData = [
-                        "company_id" => 0,
-                        "gift_cert_code" => $giftCard,
-                        "sender" => "TheRealLuxury",
-                        "recipient" => $this->join->email,
-                        "send_via" => "E",
-                        "amount" => 200,
-                        "email" => $this->join->email,
-                        "address" => "",
-                        "address_2" => "",
-                        "city" => "",
-                        "state" => "",
-                        "country" => "",
-                        "zipcode" => "",
-                        "status" => "A",
-                        "timestamp" => now()->timestamp,
-                        "phone" => "",
-                        "order_ids" => "",
-                        "template" => "default.tpl",
-                        "message" => "",
-                        "products" => "",
-                    ];
-
-                    DB::connection('cscart')
-                        ->table('cscart_gift_certificates')
-                        ->insert($insertData);
-                }
-//            } else {
-//                // check local database for unique gift card
-//                // $foundUniqueCode = !Join::where('gift_card', $giftCard)->exists();
-//            }
-        }
+        } while (Join::query()->where('gift_card', $giftCard)->exists());
 
         return $giftCard;
     }
 
-    private function getRandomGiftCard($prefix): string
+    private function getRandomGiftCard(string $prefix): string
     {
-        $code = strtoupper(
-            implode(
-                '-',
-                str_split(
-                    substr(
-                        uniqid(),
-                        0,
-                        12
-                    ),
-                    4
-                )
-            )
-        );
+        $code = strtoupper(implode('-', str_split(substr(uniqid(), 0, 12), 4)));
 
         return $prefix.'-'.$code;
     }

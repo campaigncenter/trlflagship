@@ -35,6 +35,16 @@ return [
         ],
     ],
 
+    'shopify' => [
+        'shop_domain' => env('SHOPIFY_SHOP_DOMAIN'),
+        'storefront_url' => env('SHOPIFY_STOREFRONT_URL'),
+        'api_version' => env('SHOPIFY_API_VERSION', '2026-10'),
+        'client_id' => env('SHOPIFY_CLIENT_ID'),
+        'client_secret' => env('SHOPIFY_CLIENT_SECRET'),
+        'scopes' => env('SHOPIFY_SCOPES', 'write_gift_cards'),
+        'gift_card_currency' => env('SHOPIFY_GIFT_CARD_CURRENCY', 'EUR'),
+    ],
+
     'notifications' => [
         'admin_email' => env('ADMIN_EMAIL', 'customercare@therealluxury.com'),
     ],

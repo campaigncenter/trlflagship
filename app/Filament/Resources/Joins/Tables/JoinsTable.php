@@ -5,19 +5,14 @@ namespace App\Filament\Resources\Joins\Tables;
 use App\Enums\GiftEnum;
 use App\Filament\Exports\JoinExporter;
 use App\Models\Join;
-use App\Models\User;
 use Filament\Actions\Action;
-use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
 use Filament\Actions\ExportBulkAction;
 use Filament\Actions\Exports\Enums\ExportFormat;
-use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
-use Filament\Tables\Columns\TagsColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
@@ -53,8 +48,8 @@ class JoinsTable
                     ->sortable()
                     ->icon(function ($record) {
                         return match ($record->gift) {
-                          GiftEnum::Store, GiftEnum::Authentication => $record->has_used_gift_card ? 'heroicon-o-check-circle' : 'heroicon-o-x-circle',
-                          default => 'heroicon-o-question-mark-circle',
+                            GiftEnum::Store, GiftEnum::Authentication => $record->has_used_gift_card ? 'heroicon-o-check-circle' : 'heroicon-o-x-circle',
+                            default => 'heroicon-o-question-mark-circle',
                         };
                     })
                     ->color(function ($record) {
@@ -90,7 +85,7 @@ class JoinsTable
                     ->label('Mark Gift Card as used')
                     ->requiresConfirmation()
                     ->icon(Heroicon::OutlinedArchiveBoxXMark)
-                    ->visible(fn (Join $record) => $record->gift !== GiftEnum::Online && !$record->has_used_gift_card)
+                    ->visible(fn (Join $record) => $record->gift !== GiftEnum::Online && ! $record->has_used_gift_card)
                     ->action(function (Join $record) {
                         $record->has_used_gift_card = true;
                         $record->save();
@@ -108,7 +103,7 @@ class JoinsTable
                         $record->has_used_gift_card = false;
                         $record->save();
                         Notification::make()
-                            ->title('Gift Card marked as used')
+                            ->title('Gift Card marked as unused')
                             ->success()
                             ->send();
                     }),
@@ -122,7 +117,7 @@ class JoinsTable
                         ->formats([
                             ExportFormat::Xlsx,
                             ExportFormat::Csv,
-                        ])
+                        ]),
                 ]),
             ]);
     }
